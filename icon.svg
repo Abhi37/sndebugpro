@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="SN Debug Pro">
+  <!-- Transparent standalone beetle. Legs/antennae: blue outline under a green core so the
+       mark reads on light and dark toolbars. Body: green with an infinity-blue outline. -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#032D42" stroke-width="11">
+      <path d="M56 26 47 12M72 26l9-14"/>
+      <path d="M41 56 28 46 20 50M39 76H21M42 96l-14 9-3 9M87 56l13-10 8 4M89 76h18M86 96l14 9 3 9"/>
+    </g>
+    <g stroke="#62D84E" stroke-width="5">
+      <path d="M56 26 47 12M72 26l9-14"/>
+      <path d="M41 56 28 46 20 50M39 76H21M42 96l-14 9-3 9M87 56l13-10 8 4M89 76h18M86 96l14 9 3 9"/>
+    </g>
+  </g>
+  <circle cx="64" cy="32" r="12" fill="#62D84E" stroke="#032D42" stroke-width="5"/>
+  <path d="M44 50c0-6 9-10 20-10s20 4 20 10v4H44z" fill="#62D84E" stroke="#032D42" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M64 56c-17 0-27 13-27 31 0 19 12 31 27 31s27-12 27-31c0-18-10-31-27-31z" fill="#62D84E" stroke="#032D42" stroke-width="5"/>
+  <g stroke="#032D42" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M64 58v58"/>
+    <path d="M44 78c5 3 12 4 20 4s15-1 20-4M42 96c6 4 14 5 22 5s16-1 22-5"/>
+  </g>
+</svg>

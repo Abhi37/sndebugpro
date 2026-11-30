@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's new | SN Debug Pro</title>
+<meta name="description" content="Release notes for SN Debug Pro.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="icon.svg" alt="" width="36" height="36"><span>SN Debug Pro</span></a>
+    <nav class="main-nav" aria-label="Main">
+<a href="index.html">Home</a>
+<a href="features.html">Features</a>
+<a href="cheatsheet.html">Cheatsheet</a>
+<a href="whats-new.html" aria-current="page">What's new</a>
+<a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<h1>What's new</h1>
+<p class="lead">Release notes for SN Debug Pro. The current version is <strong>0.18.0</strong>.</p>
+<p class="note">Releases before 0.18.0 used the former name &ldquo;Client Script Debugger&rdquo;; their notes are kept as they were written.</p>
+<nav class="version-jump" aria-label="Jump to a version"><ul><li><a href="#v0-18-0">0.18.0</a></li><li><a href="#v0-17-1">0.17.1</a></li><li><a href="#v0-17-0">0.17.0</a></li><li><a href="#v0-16-0">0.16.0</a></li><li><a href="#v0-15-0">0.15.0</a></li><li><a href="#v0-14-0">0.14.0</a></li><li><a href="#v0-13-0">0.13.0</a></li><li><a href="#v0-12-0">0.12.0</a></li><li><a href="#v0-11-0">0.11.0</a></li><li><a href="#v0-10-0">0.10.0</a></li><li><a href="#v0-9-0">0.9.0</a></li><li><a href="#v0-8-0">0.8.0</a></li><li><a href="#v0-7-0">0.7.0</a></li><li><a href="#v0-6-0">0.6.0</a></li><li><a href="#v0-5-0">0.5.0</a></li><li><a href="#v0-4-0">0.4.0</a></li><li><a href="#v0-3-0">0.3.0</a></li><li><a href="#v0-2-0">0.2.0</a></li><li><a href="#v0-1-0">0.1.0</a></li></ul></nav>
+<article class="release" id="v0-18-0" aria-labelledby="h-v0-18-0">
+<h2 id="h-v0-18-0">0.18.0 <span class="badge badge-latest">Latest</span> <time datetime="2026-11-30">2026-11-30</time></h2>
+<p class="release-title">Now called SN Debug Pro, with a proper Settings gear</p>
+<ul class="changes">
+<li><span class="badge badge-changed">Changed</span> The tool is now called SN Debug Pro (it was Client Script Debugger). The new name shows in the toolbar, the popup, the panel header, tooltips and the diagnostics text. The About tab shows &quot;SN Debug Pro - ServiceNow Debugger&quot;.</li>
+<li><span class="badge badge-changed">Changed</span> Your data is untouched: breakpoints, the exclude list, instance colors, protected-instance settings and the Pro preview switch keep working. Reload any ServiceNow tab that was open during the update.</li>
+<li><span class="badge badge-changed">Changed</span> The Settings button is now a standard gear. The old icon looked like a brightness toggle. The same gear is in the panel header and in the popup.</li>
+<li><span class="badge badge-added">Added</span> The popup gear opens Settings inside the tool on the page, even when the tool is switched off, with focus on the Settings heading. The popup has no settings of its own. On a page that is not ServiceNow it says &quot;Open a ServiceNow page to use settings&quot;, and &quot;Refresh the page&quot; when the page has no live tool.</li>
+<li><span class="badge badge-changed">Changed</span> For developers: code and style names were renamed (sndebugpro, SNDebugPro). In the page console the helper is now sndebugpro.callStats(). Capture and exclude-list exports use the format id sndebugpro/..., and exclude-list files from older versions still import.</li>
+</ul>
+</article>
+<article class="release" id="v0-17-1" aria-labelledby="h-v0-17-1">
+<h2 id="h-v0-17-1">0.17.1 <time datetime="2026-11-30">2026-11-30</time></h2>
+<p class="release-title">Step Into from a classic pause opens your script</p>
+<ul class="changes">
+<li><span class="badge badge-changed">Changed</span> When a classic client script pauses, the next line is the form's own call to your script. Step Into (F11) once stops on that call, and once more opens your function. None of the tool's code is in between.</li>
+<li><span class="badge badge-changed">Changed</span> The &quot;DevTools closed&quot; notice for classic scripts now uses the script's whole run time. A script that runs longer than 25 ms with DevTools closed may not show the notice.</li>
+<li><span class="badge badge-fixed">Fixed</span> Breakpoints tab: a condition you are typing is no longer cleared, and the field no longer loses focus, when the row updates its run count.</li>
+</ul>
+</article>
+<article class="release" id="v0-17-0" aria-labelledby="h-v0-17-0">
+<h2 id="h-v0-17-0">0.17.0 <time datetime="2026-11-30">2026-11-30</time></h2>
+<p class="release-title">Classic client scripts pause on every form, armed at any time</p>
+<ul class="changes">
+<li><span class="badge badge-fixed">Fixed</span> Classic client scripts (onLoad, onChange, onSubmit), validation scripts and UI policy scripts now pause in Workspace and on classic forms even when the breakpoint is set after the form loaded. The tool now hooks the place where the form compiles each script, and only adds a check at the start of its body; nothing is wrapped and the script's parameters stay exactly as the form expects.</li>
+<li><span class="badge badge-changed">Changed</span> The pause lands in the script's own source (sn-cs/&lt;name&gt;.js in DevTools Sources); Step Into reaches your function.</li>
+<li><span class="badge badge-added">Added</span> Breakpoints tab, for classic scripts: &quot;Armed: fires on change of &lt;field&gt;&quot;, how often it ran, when it last paused, or &quot;This page did not load this script&quot;.</li>
+<li><span class="badge badge-added">Added</span> Capture shows oldValue &#8594; newValue for onChange runs (kept only in this browser).</li>
+<li><span class="badge badge-added">Added</span> Unnamed classic scripts get their name from a read-only request (by a hash of their text) when you choose Resolve names, or right away when you set a breakpoint by name or sys_id.</li>
+<li><span class="badge badge-changed">Changed</span> Tool health: &quot;Classic compile hook: installed, N scripts compiled, last seen&quot; replaces the two &quot;Not on this page&quot; lines.</li>
+<li><span class="badge badge-fixed">Fixed</span> UI policy &quot;before actions&quot; now also pauses on the policy's first run while the form loads.</li>
+</ul>
+</article>
+<article class="release" id="v0-16-0" aria-labelledby="h-v0-16-0">
+<h2 id="h-v0-16-0">0.16.0 <time datetime="2026-11-30">2026-11-30</time></h2>
+<p class="release-title">Breakpoints for classic scripts and UI policies in Workspace</p>
+<ul class="changes">
+<li><span class="badge badge-fixed">Fixed</span> Classic client scripts in Workspace (for example an onLoad script on a WOT record) now pause and are counted: the Breakpoints tab no longer says &quot;not run yet&quot;. Workspace compiles them itself, which the tool did not see before.</li>
+<li><span class="badge badge-added">Added</span> Breakpoints for validation scripts and UI policy scripts (&quot;Execute if true / false&quot;), with their own types (VAL, UIPS) in the chips, the legend and Capture.</li>
+<li><span class="badge badge-added">Added</span> UI policies: Break before conditions, before actions, or both. Before actions pauses when the policy reads its actions; step out to reach the code that applies them.</li>
+<li><span class="badge badge-added">Added</span> The Scripts tab lists the classic scripts and UI policies the Workspace form actually received, including those of parent tables.</li>
+<li><span class="badge badge-added">Added</span> Tool health: a line for the Workspace form hooks, with a clear message if ServiceNow changes them (other breakpoints keep working).</li>
+<li><span class="badge badge-fixed">Fixed</span> The classic client script table is sys_script_client (it was queried as sys_client_script), so instance search, form scans and the source viewer now find classic client scripts.</li>
+</ul>
+</article>
+<article class="release" id="v0-15-0" aria-labelledby="h-v0-15-0">
+<h2 id="h-v0-15-0">0.15.0 <time datetime="2026-11-30">2026-11-30</time></h2>
+<p class="release-title">Pro features (preview)</p>
+<ul class="changes">
+<li><span class="badge badge-added">Added</span> Pro features (preview), off by default: turn them on in Settings. While off, they are marked &quot;(Pro)&quot; and explain how to turn them on. An organization can turn them on or off by policy.</li>
+<li><span class="badge badge-added">Added</span> Breakpoint sets: save your breakpoints by name, set them again in one click, or re-arm them whenever the tool loads on that instance.</li>
+<li><span class="badge badge-added">Added</span> Conditional breakpoints: pause only when a condition holds, for example call &gt; 3 or table == &quot;incident&quot;. A small, safe expression language; nothing is evaluated as code.</li>
+<li><span class="badge badge-added">Added</span> Captures: save, compare with a saved one, and export as Markdown or HTML. New Performance view: scripts by total time, with average and longest call.</li>
+<li><span class="badge badge-added">Added</span> Favorites with notes in the Scripts tab, and a read-only source viewer (one read request).</li>
+<li><span class="badge badge-added">Added</span> Command palette: Ctrl+K in the panel.</li>
+<li><span class="badge badge-added">Added</span> Settings backup: export everything to one file; importing shows what would change before anything is written.</li>
+</ul>
+</article>
+<article class="release" id="v0-14-0" aria-labelledby="h-v0-14-0">
+<h2 id="h-v0-14-0">0.14.0 <time datetime="2026-11-30">2026-11-30</time></h2>
+<p class="release-title">For teams: organization policy, activity log, help page</p>
+<ul class="changes">
+<li><span class="badge badge-added">Added</span> Organization policy through browser management (managed storage): administrators can fix settings, instance colors and protection, protect every instance, turn the tool off, and show a support message. Fixed settings are shown disabled with &quot;Managed by your organization&quot;. See docs/enterprise.md.</li>
+<li><span class="badge badge-added">Added</span> Activity log in Settings: breakpoints, pause settings, approvals, reloads and setting changes, kept only in this browser (newest 500). Export and clear; turning it off is logged as its last entry.</li>
+<li><span class="badge badge-added">Added</span> Help page: what's new, keyboard shortcuts, every permission and why it is needed, what is stored where, the organization policy in effect, and compatibility. Open it from Settings or the popup.</li>
+<li><span class="badge badge-added">Added</span> After an update, the tool says &quot;Updated to vX&quot; once, with a link to What's new.</li>
+<li><span class="badge badge-changed">Changed</span> The extension name and description come from the browser's language files (ready for translations); the description is shorter, within the store limit.</li>
+</ul>
+</article>
+<article class="release" id="v0-13-0" aria-labelledby="h-v0-13-0">
+<h2 id="h-v0-13-0">0.13.0 <time datetime="2026-11-30">2026-11-30</time></h2>
+<p class="release-title">Tool health and diagnostics</p>
+<ul class="changes">
+<li><span class="badge badge-added">Added</span> Tool health in the header: a dot shows whether the tool works on this page. Its popover lists the page hook, the evaluator patch, classic client scripts, DevTools (open or closed, from the last breakpoint), the instance API (read-only), the ServiceNow release, the tool's own overhead and the capture buffer.</li>
+<li><span class="badge badge-added">Added</span> Copy diagnostics: shows the full text first, with the instance name, sys_ids, e-mail addresses and tokens replaced, then copies exactly that. Nothing is sent anywhere.</li>
+<li><span class="badge badge-added">Added</span> The tool measures its own overhead per page (time in its wrappers, calls and compiles) and reports runs dropped when the capture buffer was full.</li>
+<li><span class="badge badge-changed">Changed</span> The release comes from one read-only request to the upgrade history, cached for 10 minutes; properties are still never read.</li>
+</ul>
+</article>
+<article class="release" id="v0-12-0" aria-labelledby="h-v0-12-0">
+<h2 id="h-v0-12-0">0.12.0 <time datetime="2026-11-30">2026-11-30</time></h2>
+<p class="release-title">Polish and accessibility</p>
+<ul class="changes">
+<li><span class="badge badge-added">Added</span> Page frame style: a full frame or a top bar only (Settings, next to the thickness).</li>
+<li><span class="badge badge-changed">Changed</span> Every control is at least 24 x 24 px, every focusable control shows the same focus ring, and rows share one height (smaller in compact mode).</li>
+<li><span class="badge badge-changed">Changed</span> With &quot;reduce motion&quot; turned on in the operating system, nothing animates: no panel entrance, no spinning, no shimmer.</li>
+<li><span class="badge badge-changed">Changed</span> Closing Settings returns focus to the gear button. Scan results are announced as a labeled region with one list per group.</li>
+<li><span class="badge badge-added">Added</span> Automated accessibility checks (WCAG 2.2 AA) for every tab, Settings and the docked tab, in both themes.</li>
+</ul>
+</article>
+<article class="release" id="v0-11-0" aria-labelledby="h-v0-11-0">
+<h2 id="h-v0-11-0">0.11.0 <time datetime="2026-11-30">2026-11-30</time></h2>
+<p class="release-title">One Scripts tab, inline results, in-panel Settings</p>
+<ul class="changes">
+<li><span class="badge badge-changed">Changed</span> Find and Loaded are now one Scripts tab with one search box. It filters this page's scripts first; when nothing on the page matches, &quot;Search instance for this&quot; looks it up. Pasting a sys_id searches right away. Recent searches are one click away.</li>
+<li><span class="badge badge-changed">Changed</span> Scan this page shows its results inline (no dimmed dialog), with type chips, search, sort and &quot;Scanned 2 min ago - 7 scripts&quot;. Row actions (Break on start, Don't pause here, Copy sys_id, Open record) are in a labeled &quot;...&quot; menu.</li>
+<li><span class="badge badge-changed">Changed</span> Capture: Start/Stop and the status stay at the top while you scroll; Export JSON, Copy as text and Clear moved to a menu. After Stop the list switches to Grouped, sorted by runs, with breakpoint scripts marked and names looked up (setting). Unnamed code shows &quot;Unnamed script&quot;, a short hash and &quot;Name it&quot;.</li>
+<li><span class="badge badge-added">Added</span> Settings live in the tool now (gear in the header): theme, what happens when a breakpoint runs, scan automatically when the tool opens (off by default), name captured scripts automatically, compact mode, this instance's color, frame and protection, the instance list, the Don't pause here list, and reset. The popup keeps About, Changes, Plan and the on/off switch.</li>
+<li><span class="badge badge-added">Added</span> The panel can be resized and remembers its size and place; it always stays inside the window. Minimized, it docks to the middle of a screen edge and shows the breakpoint count and a dot while Capture records.</li>
+<li><span class="badge badge-fixed">Fixed</span> A breakpoint run no longer switches the panel away from a running Capture.</li>
+<li><span class="badge badge-changed">Changed</span> Stored settings get a version number and are upgraded once (the old button position becomes the new docked layout); nothing you set is lost.</li>
+</ul>
+</article>
+<article class="release" id="v0-10-0" aria-labelledby="h-v0-10-0">
+<h2 id="h-v0-10-0">0.10.0 <time datetime="2026-11-30">2026-11-30</time></h2>
+<p class="release-title">Breakpoints tab, clearer names</p>
+<ul class="changes">
+<li><span class="badge badge-changed">Changed</span> The Armed tab is now Breakpoints: one row per script (type, name, short sys_id with copy, runs on this page, Remove, and Details with the full sys_id, pause mode and last pause). Several breakpoints at once; the tab badge shows how many. Sections &quot;Breakpoints&quot; and &quot;Pause behavior&quot;.</li>
+<li><span class="badge badge-changed">Changed</span> New names: Break on start (was Arm), Remove (was Disarm), Break on all scripts (was Pause in every client script; it overrides your breakpoints and dims the list), Don't pause here (was Exclude), Scan this page (was Get all loaded scripts), Reload page and pause (was Reload and debug).</li>
+<li><span class="badge badge-changed">Changed</span> &quot;Reload page and pause&quot; appears only when a breakpoint script already ran on this page. The DevTools-closed notice names the script, counts its runs and updates in place, with the sys_id under Details.</li>
+<li><span class="badge badge-changed">Changed</span> One counter for the Breakpoints rows, the notice and Capture; Capture is labelled &quot;calls since Start&quot;.</li>
+<li><span class="badge badge-added">Added</span> Tooltips and a &quot;?&quot; legend for the type chips. Code known only by its source is now &quot;?&quot; (Unidentified code) instead of REC.</li>
+<li><span class="badge badge-changed">Changed</span> The shortcut footer moved into a &quot;?&quot; tooltip in the header; Esc minimizes. The write-access pill uses a key icon instead of a pencil.</li>
+</ul>
+</article>
+<article class="release" id="v0-9-0" aria-labelledby="h-v0-9-0">
+<h2 id="h-v0-9-0">0.9.0 <time datetime="2026-11-30">2026-11-30</time></h2>
+<p class="release-title">Pause on every execution of an armed script</p>
+<ul class="changes">
+<li><span class="badge badge-fixed">Fixed</span> An armed UX client script that runs once per form field (each field compiles its own copy) paused only the first time. Every copy is now recognized by its source, so &quot;Every call&quot; pauses on every execution and &quot;Once per script&quot; pauses exactly once.</li>
+<li><span class="badge badge-fixed">Fixed</span> The Armed counter and Capture now come from the same per-call counter and agree. The Armed notice shows &quot;N armed calls so far, M paused&quot; and says why some calls did not pause (Once per script, or DevTools closed). The &quot;loading&quot; notice no longer counts as a run.</li>
+<li><span class="badge badge-added">Added</span> Debug logging per execution: localStorage.__snDbgDebug = &quot;calls&quot; logs each call with its number and whether it paused; __snDbg.callStats() in the page console shows the counts.</li>
+</ul>
+</article>
+<article class="release" id="v0-8-0" aria-labelledby="h-v0-8-0">
+<h2 id="h-v0-8-0">0.8.0 <time datetime="2026-11-30">2026-11-30</time></h2>
+<p class="release-title">Loaded-scripts dialog fix, header instance pill</p>
+<ul class="changes">
+<li><span class="badge badge-fixed">Fixed</span> &quot;Get all loaded scripts&quot; could dim the page without showing the dialog: with many scripts (for example on a Dispatcher Workspace) the dialog was laid out far below the screen. It now always fits the window and the list scrolls inside it.</li>
+<li><span class="badge badge-fixed">Fixed</span> A loaded item with missing fields no longer breaks the list: it shows with a fallback label, and a failed render shows an error with Retry.</li>
+<li><span class="badge badge-changed">Changed</span> The dialog opens immediately with a loading skeleton and fills in when the scan finishes. Source matching downloads script bodies once per session, 50 at a time, instead of up to 200 on every click.</li>
+<li><span class="badge badge-changed">Changed</span> The full-width instance banner is replaced by a compact pill under the title: instance name, plus &quot;Write access&quot;, &quot;Read-only&quot; or &quot;Access unknown&quot; with an icon. Hover, focus or click it for the page type, host and access details (with Check now and Revoke approval).</li>
+<li><span class="badge badge-changed">Changed</span> The tool is attached to the page root, so page styles can no longer move or clip it.</li>
+</ul>
+</article>
+<article class="release" id="v0-7-0" aria-labelledby="h-v0-7-0">
+<h2 id="h-v0-7-0">0.7.0 <time datetime="2026-11-30">2026-11-30</time></h2>
+<p class="release-title">Instance colors, protected instances</p>
+<ul class="changes">
+<li><span class="badge badge-added">Added</span> Per-instance colors (Settings &gt; Instances): the banner shows only the instance name in your color, with a matching page frame and floating-button ring. Presets or a custom hex; the text color is picked automatically for readable contrast, with a warning when a color is hard to see in a theme. Import and export as JSON.</li>
+<li><span class="badge badge-added">Added</span> Protected instances: &quot;Protected: ask before any change&quot; asks once per browser session before the tool changes anything on the page (such as reloading it). A lock on the banner shows the state, with Revoke approval.</li>
+<li><span class="badge badge-added">Added</span> Experimental page write monitor (off by default, log only): records requests from the page that look like writes, without blocking anything.</li>
+<li><span class="badge badge-changed">Changed</span> The armed strip and notices appear only in the Armed tab; the Armed tab shows a small count badge.</li>
+<li><span class="badge badge-changed">Changed</span> Write-access checks now only drive the pencil and lock markers on records, plus an &quot;Access details&quot; tooltip on the banner.</li>
+<li><span class="badge badge-removed">Removed</span> The write-access banner text and its page frame. Their stored settings are cleaned up automatically.</li>
+</ul>
+</article>
+<article class="release" id="v0-6-0" aria-labelledby="h-v0-6-0">
+<h2 id="h-v0-6-0">0.6.0 <time datetime="2026-11-29">2026-11-29</time></h2>
+<p class="release-title">Modal fix, write access only</p>
+<ul class="changes">
+<li><span class="badge badge-fixed">Fixed</span> &quot;Get all loaded scripts&quot; no longer closes right after opening. A double-click used to land its second press on the new backdrop and close the dialog, and a reloaded extension closed it instead of explaining why.</li>
+<li><span class="badge badge-changed">Changed</span> The tool now shows only the instance name and your access: &quot;&lt;instance&gt; &#183; You have write access&quot;, &quot;Read-only&quot; or &quot;Access unknown&quot; (with the reason and Check now).</li>
+<li><span class="badge badge-changed">Changed</span> The page frame now appears whenever you have write access, labelled &quot;&lt;instance&gt; &#183; write access&quot;. The setting is called &quot;Highlight when I have write access&quot;.</li>
+<li><span class="badge badge-removed">Removed</span> Environment detection and the per-instance environment setting. Old stored values are cleaned up automatically.</li>
+<li><span class="badge badge-added">Added</span> Debug logging for the dialog and panel: set localStorage.__snDbgDebug = &quot;modal&quot; (or &quot;*&quot;) in the page console.</li>
+</ul>
+</article>
+<article class="release" id="v0-5-0" aria-labelledby="h-v0-5-0">
+<h2 id="h-v0-5-0">0.5.0 <time datetime="2026-11-29">2026-11-29</time></h2>
+<p class="release-title">Reliability, access detection and encoding fixes</p>
+<ul class="changes">
+<li><span class="badge badge-fixed">Fixed</span> &quot;Get all loaded scripts&quot; and &quot;Resolve names&quot; failing after the extension was reloaded or updated (&quot;Extension context invalidated&quot;). Open tabs now get the fresh tool automatically, and an orphaned tool says to reload the page.</li>
+<li><span class="badge badge-fixed">Fixed</span> The scan dialog opens immediately and shows loading, timeout (with Retry) and &quot;nothing found yet&quot; states. Each frame is scanned with its own timeout, so one slow or foreign frame can no longer block the scan.</li>
+<li><span class="badge badge-fixed">Fixed</span> Garbled characters like &quot;&#194;&#183;&quot; and a broken toolbar badge, caused by files re-saved with the wrong encoding. The source is now ASCII with escapes, and tests and packaging refuse garbled text.</li>
+<li><span class="badge badge-added">Added</span> Access detection asks the instance first (current user, then roles via sys_user_has_role), then page signals. Results are cached for 5 minutes, with Check now and a Details line.</li>
+<li><span class="badge badge-changed">Changed</span> Requests carry correlation ids and timeouts, and errors are logged with the [SN CS Debugger] prefix.</li>
+</ul>
+</article>
+<article class="release" id="v0-4-0" aria-labelledby="h-v0-4-0">
+<h2 id="h-v0-4-0">0.4.0 <time datetime="2026-11-29">2026-11-29</time></h2>
+<p class="release-title">Capture, exclude list and write-access awareness</p>
+<ul class="changes">
+<li><span class="badge badge-added">Added</span> Capture tab: Start, act on the page, then Stop to see a timeline (or a per-script grouping) of every script that ran, with durations, filters, search, JSON export and Copy as text.</li>
+<li><span class="badge badge-added">Added</span> Exclude list: scripts that never pause, kept per instance or for all instances. Exclude from Capture, the loaded-scripts dialog or the pause notice, with Undo. Manage the list, including import and export, in Settings.</li>
+<li><span class="badge badge-added">Added</span> &quot;Once per script&quot; pause mode, next to &quot;Every call&quot;.</li>
+<li><span class="badge badge-added">Added</span> Write-access ribbon (&quot;You can edit&quot; / &quot;Read-only&quot;), plus a ring on the floating button, an optional page frame, and pencil or lock markers on rows. Each says how certain it is.</li>
+<li><span class="badge badge-fixed">Fixed</span> Long names no longer overflow or clip the panel, the panel always stays on screen, and the scrollbars match the theme.</li>
+<li><span class="badge badge-changed">Changed</span> Repeated armed-script notices collapse into one notice that updates in place.</li>
+<li><span class="badge badge-changed">Changed</span> Tests now enforce that every request to the instance is a read-only GET.</li>
+</ul>
+</article>
+<article class="release" id="v0-3-0" aria-labelledby="h-v0-3-0">
+<h2 id="h-v0-3-0">0.3.0 <time datetime="2026-11-29">2026-11-29</time></h2>
+<p class="release-title">New look, settings and explicit scans</p>
+<ul class="changes">
+<li><span class="badge badge-added">Added</span> Light, Dark and System themes for the popup and the on-page tool.</li>
+<li><span class="badge badge-added">Added</span> Master switch in the popup: when it's off, no tool appears on the page and nothing pauses.</li>
+<li><span class="badge badge-added">Added</span> Settings: what happens when an armed script runs while the tool is closed (auto-open, toast or nothing), plus reset options.</li>
+<li><span class="badge badge-added">Added</span> &quot;Get all loaded scripts&quot; dialog: grouped by type, with filter chips, search, sort, copy sys_id, Arm and Open record.</li>
+<li><span class="badge badge-added">Added</span> &quot;Resolve names&quot; on request: batched lookups with progress and caching, a reason for any name that can't be found, and a per-row Retry.</li>
+<li><span class="badge badge-added">Added</span> Data Brokers and other record types are recognized from the resolved record class.</li>
+<li><span class="badge badge-added">Added</span> Find also searches record names, and Loaded can hand a search off to the instance.</li>
+<li><span class="badge badge-changed">Changed</span> New original design: warm graphite and off-white surfaces, segmented Find / Loaded / Armed views, a command-bar search and an armed status strip.</li>
+<li><span class="badge badge-changed">Changed</span> New transparent beetle icon, with a simplified version for 16 and 32 px.</li>
+<li><span class="badge badge-removed">Removed</span> The debug on/off switch in the panel. Arming turns debugging on, and disarming turns it off.</li>
+</ul>
+</article>
+<article class="release" id="v0-2-0" aria-labelledby="h-v0-2-0">
+<h2 id="h-v0-2-0">0.2.0 <time datetime="2026-11-29">2026-11-29</time></h2>
+<p class="release-title">On-page developer tool</p>
+<ul class="changes">
+<li><span class="badge badge-added">Added</span> Floating on-page tool (Ctrl+Shift+D): drag it anywhere, expand it into a panel.</li>
+<li><span class="badge badge-added">Added</span> Find by sys_id across tables, with no table picker. Reports per-table access and not-found results.</li>
+<li><span class="badge badge-added">Added</span> Lists the client scripts, includes, macroponents, client scripts and UI Policies loaded on the page, with a filter.</li>
+<li><span class="badge badge-added">Added</span> UX client scripts appear in Sources as clientscript/&lt;name&gt;.js and pause at their first line.</li>
+<li><span class="badge badge-added">Added</span> Prompts you to open DevTools when an armed script runs while DevTools is closed.</li>
+<li><span class="badge badge-changed">Changed</span> Pauses only with DevTools open. Chrome's &quot;started debugging&quot; banner is gone, and so is the debugger permission.</li>
+<li><span class="badge badge-changed">Changed</span> Simplified toolbar popup: About, Change log, Subscription.</li>
+<li><span class="badge badge-changed">Changed</span> Runs on *.service-now.com and *.servicenowservices.com only.</li>
+</ul>
+</article>
+<article class="release" id="v0-1-0" aria-labelledby="h-v0-1-0">
+<h2 id="h-v0-1-0">0.1.0 <time datetime="2026-11-29">2026-11-29</time></h2>
+<p class="release-title">First build</p>
+<ul class="changes">
+<li><span class="badge badge-added">Added</span> Arm legacy client scripts, UI Policies and UX client scripts from the popup, using the Chrome debugger.</li>
+</ul>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>SN Debug Pro 0.18.0 (beta). <a href="privacy.html">Privacy policy</a> &middot; <a href="whats-new.html">What's new</a></p>
+    <p class="fine">SN Debug Pro is an independent project. It is not affiliated with, endorsed by or sponsored by ServiceNow, Inc. ServiceNow is a trademark of ServiceNow, Inc.</p>
+  </div>
+</footer>
+</body>
+</html>

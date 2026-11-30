@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features | SN Debug Pro</title>
+<meta name="description" content="Everything SN Debug Pro can do: search, scan, breakpoints, capture, instance safety, health checks and settings.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="icon.svg" alt="" width="36" height="36"><span>SN Debug Pro</span></a>
+    <nav class="main-nav" aria-label="Main">
+<a href="index.html">Home</a>
+<a href="features.html" aria-current="page">Features</a>
+<a href="cheatsheet.html">Cheatsheet</a>
+<a href="whats-new.html">What's new</a>
+<a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<h1>Features</h1>
+<p class="lead">Everything SN Debug Pro does, grouped by what you are trying to get done.</p>
+
+<nav class="toc" aria-label="On this page">
+  <ul>
+    <li><a href="#find">Find</a></li>
+    <li><a href="#scan">See what a page loaded</a></li>
+    <li><a href="#breakpoints">Breakpoints</a></li>
+    <li><a href="#capture">Capture</a></li>
+    <li><a href="#safety">Instance safety</a></li>
+    <li><a href="#health">Tool health</a></li>
+    <li><a href="#settings">Settings and organizations</a></li>
+    <li><a href="#pro">Pro features (preview)</a></li>
+    <li><a href="#limits">Compatibility and limits</a></li>
+  </ul>
+</nav>
+
+<h2 id="find">Find a script or record</h2>
+<ul>
+  <li><strong>One search box</strong> for names and sys_ids, with no table picker. It filters the scripts on the current page first.</li>
+  <li><strong>Search instance for this</strong> looks the term up on your instance when nothing on the page matches. It searches the likely tables automatically.</li>
+  <li>Pasting a sys_id searches right away. Recent searches are one click away.</li>
+  <li>Every result has a row menu: set a breakpoint, copy the sys_id, open the record.</li>
+</ul>
+
+<h2 id="scan">See what a page loaded</h2>
+<ul>
+  <li><strong>Scan this page</strong> lists what the page loaded, inline and grouped by type: UX client scripts and includes, data brokers, macroponents, classic client scripts, UI policies, UI policy scripts and validation scripts.</li>
+  <li>Filter chips, search and sort; "Scanned 2 min ago, 7 scripts" tells you how fresh the list is.</li>
+  <li><strong>Resolve names</strong> fills in unnamed rows with read-only lookups. You can also name a script yourself.</li>
+  <li>Optional: scan automatically the first time you open the tool on a page.</li>
+</ul>
+<figure>
+  <img src="img/1-scripts.png" width="1280" height="800" loading="lazy" alt="The Scripts tab listing scanned scripts with type chips such as DB, UXSI, MAC and UX.">
+  <figcaption>Scripts tab: scanned scripts with type chips. Mock instance, sample data.</figcaption>
+</figure>
+
+<h2 id="breakpoints">Breakpoints</h2>
+<ul>
+  <li><strong>Break on start</strong> pauses DevTools at the first line of a script the next time it runs. UX scripts show in Sources as <code>clientscript/&lt;name&gt;.js</code>.</li>
+  <li><strong>Classic client scripts and UI policies</strong> work on Workspace and classic forms, and you can set the breakpoint at any time, with no reload. UI policies can pause before the conditions, before the actions, or both. After a classic pause, press F11 twice to step into your function.</li>
+  <li>The <strong>Breakpoints</strong> tab has one row per script: how many times it ran on this page, when it last paused, and where it fires (for example, on a change of a field).</li>
+  <li><strong>Break on all scripts</strong>, with <strong>Every call</strong> or <strong>Once per script</strong>.</li>
+  <li><strong>Don't pause here</strong> keeps a noisy script from ever pausing, with Undo.</li>
+  <li>If a script already compiled during this page load, <strong>Reload page and pause</strong> catches it from its first run.</li>
+  <li>If a breakpoint runs while DevTools is closed, the tool tells you to open it (or shows a toast, or opens itself, as you choose).</li>
+</ul>
+<figure>
+  <img src="img/2-breakpoints.png" width="1280" height="800" loading="lazy" alt="The Breakpoints tab with two armed scripts and the Pause behavior settings.">
+  <figcaption>Breakpoints tab: one row per armed script. Mock instance, sample data.</figcaption>
+</figure>
+
+<h2 id="capture">Capture</h2>
+<ul>
+  <li><strong>Start</strong>, do something on the page, <strong>Stop</strong>: see which scripts ran and in what order. After Stop the list is grouped by how often each ran, breakpoint scripts are marked, and names are looked up (you can turn that off).</li>
+  <li>Timeline and Grouped views. For onChange scripts, the old and new values are shown. They stay in your browser and are not included in exports.</li>
+  <li>Export the run as JSON, copy it as text, or clear it from the menu.</li>
+</ul>
+<figure>
+  <img src="img/3-capture.png" width="1280" height="800" loading="lazy" alt="The Capture tab after a recording, listing two scripts with run counts and average time.">
+  <figcaption>Capture tab after a recording. Mock instance, sample data.</figcaption>
+</figure>
+
+<h2 id="safety">Instance safety</h2>
+<ul>
+  <li><strong>Always know where you are.</strong> A pill under the title shows the instance name and your access (write access, read-only, or unknown) in the color you chose for that instance. A colored page frame and the docked tab use the same color.</li>
+  <li><strong>Read-only by design.</strong> Every request the tool makes to your instance is a read (GET). It never attaches the browser debugger.</li>
+  <li><strong>Protected instances.</strong> Mark an instance as protected and any action that would change the page (for example, <strong>Reload page and pause</strong>) asks first, once per browser session.</li>
+  <li><strong>Page write monitor</strong> (experimental, off by default): a log of the kind and path of write requests the page itself makes. It never blocks or changes anything and never records request bodies.</li>
+</ul>
+
+<h2 id="health">Tool health</h2>
+<ul>
+  <li>The pulse button shows a green, amber or red dot. Its popover lists the page hook, the evaluator patch, the classic compile hook, DevTools state, the instance API, the ServiceNow release, the tool's own overhead and the capture buffer.</li>
+  <li><strong>Copy diagnostics</strong> shows a redacted preview (instance name, sys_ids, emails and tokens removed) before anything is copied.</li>
+</ul>
+<figure>
+  <img src="img/5-health-dark.png" width="1280" height="800" loading="lazy" alt="The tool health popover in the dark theme, listing page hook, evaluator patch, DevTools and instance API status.">
+  <figcaption>Tool health in the dark theme. Mock instance, sample data.</figcaption>
+</figure>
+
+<h2 id="settings">Settings and organizations</h2>
+<ul>
+  <li>One Settings view, opened from the gear in the panel header or the gear in the toolbar popup.</li>
+  <li>Theme (system, light, dark), compact mode, what happens when a breakpoint runs while the tool is closed, scan and naming options.</li>
+  <li>Per instance: color, page frame (full or top bar, 1 to 8 px), protected mode, the page write monitor.</li>
+  <li>Import and export for instance settings and the exclude list; a local activity log you can export or clear.</li>
+  <li><strong>Organization policy:</strong> administrators can fix any setting through browser policy. Fixed settings show as "Managed by your organization".</li>
+</ul>
+<figure>
+  <img src="img/4-settings.png" width="1280" height="800" loading="lazy" alt="The Settings view with theme, scan options and the instance color picker.">
+  <figcaption>Settings, including the per-instance color. Mock instance, sample data.</figcaption>
+</figure>
+
+<h2 id="pro">Pro features (preview)</h2>
+<p>Off by default; turn them on in Settings. While off, entry points are marked "(Pro)".</p>
+<ul>
+  <li>Breakpoint sets that re-arm on load.</li>
+  <li>Conditional breakpoints, such as <code>call &gt; 3</code> or <code>table == "incident"</code>, using a small safe expression language (no <code>eval</code>).</li>
+  <li>Saved captures with compare and Markdown or HTML export, and a Performance view.</li>
+  <li>Favorites with notes, a read-only source viewer, and a settings backup with an import preview.</li>
+  <li>A command palette on <kbd>Ctrl</kbd>+<kbd>K</kbd>.</li>
+</ul>
+
+<h2 id="limits">Compatibility and limits</h2>
+<ul>
+  <li>Chrome or Edge 116 or newer (Manifest V3). Works on Workspace and UI Builder pages (UX client scripts) and on classic forms (client scripts and UI policies).</li>
+  <li>Pauses use <code>debugger;</code> statements, so they happen only while DevTools is open. That is by design.</li>
+  <li>Macroponents are listed, but they cannot have a breakpoint because they have no client code of their own.</li>
+  <li>Service Portal widgets are not supported.</li>
+  <li>Code compiled before the extension's start-of-page hook can't always be attributed to a script. Use <strong>Break on all scripts</strong>, or reload.</li>
+</ul>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>SN Debug Pro 0.18.0 (beta). <a href="privacy.html">Privacy policy</a> &middot; <a href="whats-new.html">What's new</a></p>
+    <p class="fine">SN Debug Pro is an independent project. It is not affiliated with, endorsed by or sponsored by ServiceNow, Inc. ServiceNow is a trademark of ServiceNow, Inc.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer cheatsheet | SN Debug Pro</title>
+<meta name="description" content="How to use SN Debug Pro: quick start, shortcuts, where scripts pause, common tasks and troubleshooting.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="icon.svg" alt="" width="36" height="36"><span>SN Debug Pro</span></a>
+    <nav class="main-nav" aria-label="Main">
+<a href="index.html">Home</a>
+<a href="features.html">Features</a>
+<a href="cheatsheet.html" aria-current="page">Cheatsheet</a>
+<a href="whats-new.html">What's new</a>
+<a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<h1>Developer cheatsheet</h1>
+<p class="lead">How to use SN Debug Pro day to day. Print this page for a one-page reference.</p>
+
+<nav class="toc" aria-label="On this page">
+  <ul>
+    <li><a href="#quick-start">Quick start</a></li>
+    <li><a href="#shortcuts">Keyboard shortcuts</a></li>
+    <li><a href="#tasks">Common tasks</a></li>
+    <li><a href="#where">Where scripts pause</a></li>
+    <li><a href="#rows">Reading a Breakpoints row</a></li>
+    <li><a href="#capture">Capture in 4 steps</a></li>
+    <li><a href="#safe">Working safely</a></li>
+    <li><a href="#trouble">Troubleshooting</a></li>
+    <li><a href="#console">Console helpers</a></li>
+  </ul>
+</nav>
+
+<h2 id="quick-start">Quick start: pause in one script</h2>
+<ol>
+  <li>Open the ServiceNow page that runs the script (a Workspace page, a UI Builder page, or a classic form).</li>
+  <li>Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> (or click the docked tab on the right edge) to open the panel.</li>
+  <li><strong>Scripts</strong> tab: click <strong>Scan this page</strong>, then <strong>Resolve names</strong> if rows are unnamed. Or type a name or sys_id in the search box.</li>
+  <li>Open the row's <strong>...</strong> menu and choose <strong>Break on start</strong>.</li>
+  <li>Open DevTools (<kbd>F12</kbd>), then do whatever makes the script run. DevTools stops in it.</li>
+</ol>
+<p class="note">Pauses happen only while DevTools is open. If the script runs with DevTools closed, the tool tells you to open it.</p>
+
+<h2 id="shortcuts">Keyboard shortcuts</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Key</th><th scope="col">Does</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> (Mac: <kbd>Command</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>)</td><td>Show or hide the tool on any ServiceNow page. You can change it at <code>chrome://extensions/shortcuts</code> (<code>edge://extensions/shortcuts</code> in Edge).</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Close a menu or popover; leave Settings; minimize the panel.</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>Arrow</kbd></td><td>Move the panel or the docked tab.</td></tr>
+    <tr><td>Arrow keys, <kbd>Home</kbd>, <kbd>End</kbd></td><td>Move between tabs, options and menu items.</td></tr>
+    <tr><td><kbd>Enter</kbd></td><td>In the search box: search this page, then the instance.</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Command palette (Pro preview).</td></tr>
+    <tr><td><kbd>F12</kbd></td><td>Open DevTools (a breakpoint needs it open).</td></tr>
+    <tr><td><kbd>F11</kbd></td><td>In DevTools, step into the next function.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="tasks">Common tasks</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">I want to...</th><th scope="col">Do this</th></tr></thead>
+  <tbody>
+    <tr><td>Find a record by sys_id</td><td>Paste it in the <strong>Scripts</strong> search box. If the page did not load it, use <strong>Search instance for this</strong> (or press <kbd>Enter</kbd>).</td></tr>
+    <tr><td>List what a page loaded</td><td><strong>Scripts</strong> &rarr; <strong>Scan this page</strong>. Use the type chips to narrow the list.</td></tr>
+    <tr><td>Name an unnamed script</td><td><strong>Resolve names</strong>, or the pencil (<strong>Name it</strong>) on the row.</td></tr>
+    <tr><td>Break in one script</td><td>Row menu &rarr; <strong>Break on start</strong>. Remove it later from the <strong>Breakpoints</strong> tab.</td></tr>
+    <tr><td>Break in a UI policy</td><td>Scan the form, choose the UI policy, then pick <strong>Break before conditions</strong>, <strong>before actions</strong> or <strong>both</strong>.</td></tr>
+    <tr><td>Break in an onChange or onLoad script</td><td>Scan the form and choose the client script. You can do this after the form loaded; no reload is needed.</td></tr>
+    <tr><td>Pause in everything</td><td><strong>Breakpoints</strong> &rarr; <strong>Pause behavior</strong> &rarr; <strong>Break on all scripts</strong>.</td></tr>
+    <tr><td>Pause only the first run</td><td><strong>When to pause</strong> &rarr; <strong>Once per script</strong>.</td></tr>
+    <tr><td>Silence a noisy script</td><td>Row menu or the breakpoint notice &rarr; <strong>Don't pause here</strong>. Manage the list in Settings.</td></tr>
+    <tr><td>Catch code that runs while the page loads</td><td>Set the breakpoint, then <strong>Reload page and pause</strong> (shown when the script already compiled this page load).</td></tr>
+    <tr><td>See which scripts run after a click</td><td><strong>Capture</strong> &rarr; <strong>Start</strong>, do the action, <strong>Stop</strong>.</td></tr>
+    <tr><td>Tell instances apart</td><td>Settings &rarr; this instance &rarr; pick a color and turn on <strong>Show page frame</strong>.</td></tr>
+    <tr><td>Check the tool is working</td><td>The pulse button in the header. A green dot means the page hook is installed.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="where">Where scripts pause</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Kind</th><th scope="col">Chip</th><th scope="col">Shows in DevTools Sources as</th><th scope="col">Pause lands</th></tr></thead>
+  <tbody>
+    <tr><td>UX client script (Workspace, UI Builder)</td><td>UX</td><td><code>clientscript/&lt;name&gt;.js</code></td><td>At the first line of the script</td></tr>
+    <tr><td>UX client script include, data broker</td><td>UXSI, DB</td><td><code>clientscript/&lt;name&gt;.js</code></td><td>At the first line of the script</td></tr>
+    <tr><td>Classic client script, validation script</td><td>CS, VAL</td><td><code>sn-cs/&lt;name&gt;.js</code></td><td>Just before the form calls your function. Press <kbd>F11</kbd> twice to step into it.</td></tr>
+    <tr><td>UI policy script</td><td>UIPS</td><td><code>sn-cs/&lt;name&gt;.js</code></td><td>Just before it runs</td></tr>
+    <tr><td>UI policy (conditions or actions)</td><td>UIP</td><td>The tool's own hook</td><td>Before the conditions are evaluated, before the actions are applied, or both</td></tr>
+    <tr><td>Macroponent</td><td>MAC</td><td>-</td><td>Listed for reference. No breakpoint: it has no client code of its own.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="rows">Reading a Breakpoints row</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">The row says</th><th scope="col">It means</th></tr></thead>
+  <tbody>
+    <tr><td><em>not run yet on this page</em></td><td>The breakpoint is set, but that script has not run since the page loaded. Trigger it.</td></tr>
+    <tr><td><em>ran N times</em> / <em>last paused 14:02</em></td><td>How often it ran on this page and when DevTools last stopped in it.</td></tr>
+    <tr><td><em>Armed: fires on change of &lt;field&gt;</em></td><td>A classic onChange script: change that field to trigger it.</td></tr>
+    <tr><td><em>loaded, not run yet</em></td><td>The form loaded the script, but it has not run.</td></tr>
+    <tr><td><em>This page did not load this script</em></td><td>The breakpoint belongs to another page or form. Open the right page.</td></tr>
+    <tr><td><em>N runs on this page, M paused</em></td><td>The notice also says why the rest did not pause: <strong>Once per script</strong> was on, or DevTools was closed.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="capture">Capture in 4 steps</h2>
+<ol>
+  <li><strong>Capture</strong> tab &rarr; <strong>Start</strong>.</li>
+  <li>Do the thing on the page: save a form, change a field, navigate.</li>
+  <li><strong>Stop</strong>. The list is grouped by run count and breakpoint scripts are marked.</li>
+  <li>Use the <strong>...</strong> menu to export JSON, copy as text, or clear. For onChange scripts you also see old and new values in the list; they are not in the export.</li>
+</ol>
+
+<h2 id="safe">Working safely</h2>
+<ul>
+  <li>Mark production-like instances as <strong>Protected</strong> (Settings &rarr; this instance). Actions that change the page then ask first.</li>
+  <li>Give each instance its own color and turn on the page frame, so you always know which one you are on.</li>
+  <li>The pill under the title shows your access: key = write access, lock = read-only, "?" = unknown (click it and choose <strong>Check now</strong>).</li>
+  <li>The tool itself only reads from your instance. Capture shows field values on screen, so use it only where you are allowed to see them.</li>
+</ul>
+
+<h2 id="trouble">Troubleshooting</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Symptom</th><th scope="col">Try</th></tr></thead>
+  <tbody>
+    <tr><td>Nothing pauses</td><td>Open DevTools <em>before</em> the script runs. Check the pulse popover: the page hook should say Installed. Then confirm the row says it ran.</td></tr>
+    <tr><td>It pauses fewer times than it ran</td><td>Check <strong>Once per script</strong> and whether DevTools was open. The Breakpoints notice says how many ran and why the rest did not pause.</td></tr>
+    <tr><td>Rows say "Unnamed script"</td><td><strong>Resolve names</strong>. You need read access to the script tables.</td></tr>
+    <tr><td>"The extension was reloaded or updated"</td><td>Click <strong>Reload page</strong>. Open tabs still run the previous build until they reload.</td></tr>
+    <tr><td>The scan says it "did not finish within 5 s"</td><td>A frame did not answer (busy, or paused in the debugger). Resume the debugger, then click <strong>Retry</strong>.</td></tr>
+    <tr><td>Access shows "Access unknown"</td><td>The tool could not read your roles. Open the pill and click <strong>Check now</strong>.</td></tr>
+    <tr><td>A protected instance never asks</td><td>Approvals last for the browser session. Use <strong>Revoke approval</strong> in the pill's popover to be asked again.</td></tr>
+    <tr><td>Reporting a problem</td><td>Pulse button &rarr; <strong>Copy diagnostics</strong>. The text is redacted and you see it before it is copied.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="console">Console helpers</h2>
+<p>Run these in the page's DevTools console.</p>
+<pre><code>localStorage.__snDbgDebug = 'calls'   // log every script call: its number, whether it paused, and why
+sndebugpro.callStats()                // counts per script: compiles, calls, captured, debugger reached
+localStorage.__snDbgDebug = ''        // turn the logging off again</code></pre>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>SN Debug Pro 0.18.0 (beta). <a href="privacy.html">Privacy policy</a> &middot; <a href="whats-new.html">What's new</a></p>
+    <p class="fine">SN Debug Pro is an independent project. It is not affiliated with, endorsed by or sponsored by ServiceNow, Inc. ServiceNow is a trademark of ServiceNow, Inc.</p>
+  </div>
+</footer>
+</body>
+</html>

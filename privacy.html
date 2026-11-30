@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy | SN Debug Pro</title>
+<meta name="description" content="SN Debug Pro privacy policy.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="icon.svg" alt="" width="36" height="36"><span>SN Debug Pro</span></a>
+    <nav class="main-nav" aria-label="Main">
+<a href="index.html">Home</a>
+<a href="features.html">Features</a>
+<a href="cheatsheet.html">Cheatsheet</a>
+<a href="whats-new.html">What's new</a>
+<a href="privacy.html" aria-current="page">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<h1>SN Debug Pro Privacy Policy</h1>
+
+<p><strong>Effective date:</strong> November 30, 2026<br>
+<strong>Last updated:</strong> November 30, 2026</p>
+
+<p>SN Debug Pro ("the Extension") is a browser developer tool for ServiceNow environments. This policy explains what information the Extension accesses, how it uses that information, and what it does not do.</p>
+
+<h2>Operator</h2>
+
+<p>The Extension is operated by <strong>DevTools</strong> ("we," "our," or "us").</p>
+
+<p>Questions or privacy requests may be sent to:</p>
+
+<ul>
+  <li>Email: <strong><a href="mailto:devtools@gmail.com">devtools@gmail.com</a></strong></li>
+  <li>Website: <strong>none at the moment, beta testing in progress</strong></li>
+</ul>
+
+<h2>Information the Extension Processes</h2>
+
+<p>The Extension is designed to process the following information in your browser:</p>
+
+<ul>
+  <li><strong>Extension settings:</strong> enabled or disabled state, theme, breakpoint behavior, frame appearance, capture settings, exclusions, and preview feature settings.</li>
+  <li><strong>Instance information:</strong> ServiceNow hostnames, instance-specific colors and protection settings, and user-configured exclude lists.</li>
+  <li><strong>Breakpoint and script metadata:</strong> script names, types, API names, sys_ids, call counts, timing information, and captured old and new values.</li>
+  <li><strong>Access information:</strong> your ServiceNow user id, the names of your roles, and the ServiceNow release, read from your instance to show whether you have write access and which release you are on. Results are cached in browser session storage for up to 5 minutes (access) or 10 minutes (release).</li>
+  <li><strong>Script source text:</strong> the text of the client scripts the page runs, which the Extension sees in the page and, for scripts you look up, reads from your instance. It is used to identify scripts by a short hash, to find their names, and in the optional read-only source viewer. It is not written to browser storage.</li>
+  <li><strong>Page activity:</strong> locally stored activity-log entries and, when enabled, a page-write log describing request methods and paths.</li>
+  <li><strong>Diagnostics:</strong> diagnostic text shown to the user. The Extension may format this text for copying and redact script names, sys_ids, email addresses, and tokens from the displayed copy.</li>
+</ul>
+
+<p>Some information is available to the Extension because of activity on the ServiceNow pages you visit. The Extension does not intentionally collect passwords, browser history outside supported ServiceNow domains, or information from unrelated websites.</p>
+
+<h2>How the Information Is Used</h2>
+
+<p>The Extension processes information only to provide its debugging features, including:</p>
+
+<ul>
+  <li>Detecting and instrumenting ServiceNow client scripts.</li>
+  <li>Setting, evaluating, and reporting breakpoints.</li>
+  <li>Capturing script execution and page-change activity.</li>
+  <li>Searching for script names and metadata.</li>
+  <li>Showing whether you have write access on the instance you are viewing.</li>
+  <li>Displaying script information and instance health.</li>
+  <li>Saving user preferences and organization policy settings.</li>
+  <li>Maintaining a local activity and diagnostic log.</li>
+</ul>
+
+<h2>ServiceNow Requests</h2>
+
+<p>When you use a lookup or scan feature, and while the tool is switched on, the Extension makes read-only HTTP GET requests to the same ServiceNow instance you are currently visiting. While it is on, the tool checks your access level (your roles) in the background and refreshes that check periodically while the tab is visible. When you open its health view, it also reads the ServiceNow release. These requests use the instance's existing signed-in session and, where available, the instance session token.</p>
+
+<p>The requests may query ServiceNow Table API records for script names, sys_ids, application metadata, form scripts, UI policies, or related application information, as well as your user's role names and the platform release version.</p>
+
+<p>These requests are sent to your ServiceNow instance, not to the Extension operator or an advertising or analytics provider. Your ability to read information remains governed by the ServiceNow instance's permissions and access-control rules.</p>
+
+<h2>Local and Browser Storage</h2>
+
+<p>The Extension uses Chrome browser storage:</p>
+
+<ul>
+  <li><code>chrome.storage.sync</code> may store extension settings.</li>
+  <li><code>chrome.storage.local</code> may store instance settings, layout, organization-policy mirrors, audit entries, and page-write entries.</li>
+  <li><code>chrome.storage.session</code> may store temporary name, lookup, access-check, and release caches.</li>
+  <li>Browser session storage may store the current master state, breakpoints, exclusions, capture state, and page-write state.</li>
+  <li>Managed browser storage may provide organization policy settings where an administrator has configured them.</li>
+</ul>
+
+<p>Chrome may synchronize settings stored in <code>chrome.storage.sync</code> through the signed-in browser profile. Google or the browser administrator may process that browser sync data according to their own terms and policies; the Extension does not send it to a separate server.</p>
+
+<p>Users and administrators may reset or remove stored settings by clearing the Extension's storage, changing or resetting settings, or uninstalling the Extension. The locally maintained audit and page-write logs are limited to a bounded number of entries and may be cleared from the tool.</p>
+
+<h2>Data Sharing and Disclosure</h2>
+
+<p>The Extension:</p>
+
+<ul>
+  <li>Does not sell personal information.</li>
+  <li>Does not use advertising, advertising identifiers, or analytics trackers.</li>
+  <li>Does not transmit captured values or diagnostic data to the Extension operator.</li>
+  <li>Does not share browsing history or unrelated website activity.</li>
+  <li>Does not send data to third-party services.</li>
+</ul>
+
+<p>Data may remain visible to or be controlled by your ServiceNow administrator, browser administrator, or Chrome account sync configuration because it may exist on the systems you use to run the Extension.</p>
+
+<h2>Permissions</h2>
+
+<p>The Extension requests only the capabilities needed for its functions:</p>
+
+<ul>
+  <li><strong>Scripting:</strong> to run the Extension's own lookup and page-check functions in the ServiceNow tab you are using, and to re-add its content scripts to open ServiceNow tabs after the Extension is updated.</li>
+  <li><strong>Storage:</strong> to save settings, instance preferences, logs, and temporary caches.</li>
+  <li><strong>ServiceNow host access:</strong> to operate on <code>*.service-now.com</code> and <code>*.servicenowservices.com</code> pages and make same-origin ServiceNow API requests.</li>
+</ul>
+
+<p>The Extension does not request access to general browsing activity and is not intended to run on unrelated websites.</p>
+
+<h2>Page Behavior</h2>
+
+<p>When enabled, the Extension may instrument functions and record execution data in the ServiceNow page. These operations are intended to pause on breakpoints and report script activity.</p>
+
+<p>The optional page-write monitor records a summary of likely write activity only when enabled. It does not block or modify requests and does not record request bodies.</p>
+
+<p>The optional capture feature may collect form values associated with script execution, including old and new values. Capture is disabled by default and should be used only by authorized users and in accordance with their organization's policies.</p>
+
+<h2>Security</h2>
+
+<p>The Extension validates and limits data received from its page bridges and browser messages. Stored messages and exported diagnostics apply length limits and do not intentionally include secrets.</p>
+
+<p>However, no browser extension or local storage system can guarantee absolute security. Users should avoid capturing sensitive values unless necessary and should clear exported or copied data appropriately.</p>
+
+<h2>Data Retention</h2>
+
+<ul>
+  <li>Session-only data is kept for the browser session or until the relevant page/tab state ends.</li>
+  <li>Settings and local logs remain in browser storage until deleted by the user, removed by browser policy, or removed by uninstalling the Extension.</li>
+  <li>Chrome-synchronized settings remain subject to your browser sync settings.</li>
+  <li>Managed organization settings are controlled by the organization that administered the browser.</li>
+</ul>
+
+<p>The Extension's local audit log and page-write log have bounded retention. Temporary caches may be evicted or cleared by browser storage policies.</p>
+
+<h2>Children's Privacy</h2>
+
+<p>The Extension is intended for developers and organization users, not for use by children. We do not knowingly collect personal information from children.</p>
+
+<h2>Your Choices</h2>
+
+<p>You may:</p>
+
+<ul>
+  <li>Disable the master setting.</li>
+  <li>Disable breakpoints, capture, or the page-write monitor.</li>
+  <li>Change or reset instance and breakpoint settings.</li>
+  <li>Clear local extension logs where the relevant feature is provided.</li>
+  <li>Remove organization policy settings if your administrator permits it.</li>
+  <li>Disable or uninstall the Extension from Chrome.</li>
+</ul>
+
+<p>Organization-managed settings may be fixed by an administrator and cannot be changed through the Extension interface.</p>
+
+<h2>Changes to This Policy</h2>
+
+<p>We may update this policy as the Extension changes. The "Effective date" and "Last updated" values at the top will identify the latest revision. Material changes should be reflected in the Extension's listing and documentation.</p>
+
+<h2>Contact</h2>
+
+<p>For privacy questions or requests, contact:</p>
+
+<p><strong>Kratika Soni &amp; Abhishek Soni</strong></p>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>SN Debug Pro 0.18.0 (beta). <a href="privacy.html">Privacy policy</a> &middot; <a href="whats-new.html">What's new</a></p>
+    <p class="fine">SN Debug Pro is an independent project. It is not affiliated with, endorsed by or sponsored by ServiceNow, Inc. ServiceNow is a trademark of ServiceNow, Inc.</p>
+  </div>
+</footer>
+</body>
+</html>

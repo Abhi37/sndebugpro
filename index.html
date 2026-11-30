@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN Debug Pro - ServiceNow Debugger</title>
+<meta name="description" content="An on-page developer tool for ServiceNow: find records by sys_id, see the client scripts a page loaded, and pause DevTools in the one you pick.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="icon.svg" alt="" width="36" height="36"><span>SN Debug Pro</span></a>
+    <nav class="main-nav" aria-label="Main">
+<a href="index.html" aria-current="page">Home</a>
+<a href="features.html">Features</a>
+<a href="cheatsheet.html">Cheatsheet</a>
+<a href="whats-new.html">What's new</a>
+<a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<section class="hero" aria-labelledby="h-home">
+  <img class="hero-icon" src="icon.svg" alt="" width="104" height="104">
+  <div>
+    <h1 id="h-home">SN Debug Pro</h1>
+    <p class="lead">SN Debug Pro - ServiceNow Debugger</p>
+    <p>An on-page developer tool for ServiceNow. Find any record by sys_id, see which client scripts the page loaded, and pause DevTools at the start of the one you pick.</p>
+    <p class="status"><strong>Beta.</strong> Version 0.18.0 is in beta testing and runs as an unpacked extension in Chrome or Edge.</p>
+  </div>
+</section>
+
+<h2>What it does</h2>
+<ul class="cards">
+  <li class="card">
+    <h3>Find</h3>
+    <p>One search box for names and sys_ids. It filters the scripts on the page first, then searches the likely tables on your instance for you.</p>
+  </li>
+  <li class="card">
+    <h3>See</h3>
+    <p>Scan a page to list the UX client scripts, client scripts, UI policies and more it loaded, grouped by type.</p>
+  </li>
+  <li class="card">
+    <h3>Pause</h3>
+    <p>Pick a script and DevTools stops in it the next time it runs. Classic scripts and UI policies work too, and you can set a breakpoint at any time without reloading.</p>
+  </li>
+  <li class="card">
+    <h3>Safe by design</h3>
+    <p>Read-only requests to your own instance. No analytics, no telemetry, no browser debugger banner. Protected instances ask before the tool changes anything on the page.</p>
+  </li>
+</ul>
+
+<figure>
+  <img src="img/1-scripts.png" width="1280" height="800" alt="The SN Debug Pro panel on a demo page, showing the Scripts tab with seven scanned scripts grouped by type.">
+  <figcaption>The Scripts tab after a scan. Screenshot from a mock instance with sample data.</figcaption>
+</figure>
+
+<h2>Install (beta)</h2>
+<ol>
+  <li>Open <code>chrome://extensions</code> (or <code>edge://extensions</code>) and turn on <strong>Developer mode</strong>.</li>
+  <li>Click <strong>Load unpacked</strong> and choose the extension folder (the one that contains <code>manifest.json</code>).</li>
+  <li>Open any page on <code>*.service-now.com</code> or <code>*.servicenowservices.com</code>. A docked tab appears in the middle of the right edge. Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> to open the panel.</li>
+</ol>
+<p class="muted">Do not rename or move the extension folder after loading it: for an unpacked extension the folder path decides its id, and a new id starts with empty settings.</p>
+
+<h2>Where to next</h2>
+<ul class="cards">
+  <li class="card"><h3><a href="features.html">Features</a></h3><p>Everything the tool can do.</p></li>
+  <li class="card"><h3><a href="cheatsheet.html">Developer cheatsheet</a></h3><p>Quick start, shortcuts and troubleshooting.</p></li>
+  <li class="card"><h3><a href="whats-new.html">What's new</a></h3><p>Release notes, newest first.</p></li>
+  <li class="card"><h3><a href="privacy.html">Privacy policy</a></h3><p>What the extension accesses and stores.</p></li>
+</ul>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>SN Debug Pro 0.18.0 (beta). <a href="privacy.html">Privacy policy</a> &middot; <a href="whats-new.html">What's new</a></p>
+    <p class="fine">SN Debug Pro is an independent project. It is not affiliated with, endorsed by or sponsored by ServiceNow, Inc. ServiceNow is a trademark of ServiceNow, Inc.</p>
+  </div>
+</footer>
+</body>
+</html>
