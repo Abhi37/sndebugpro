@@ -24,11 +24,30 @@
 </header>
 <main id="main" class="wrap">
 <h1>What's new</h1>
-<p class="lead">Release notes for SN Debug Pro. The current version is <strong>0.18.0</strong>.</p>
+<p class="lead">Release notes for SN Debug Pro. The current version is <strong>0.19.0</strong>.</p>
 <p class="note">Releases before 0.18.0 used the former name &ldquo;Client Script Debugger&rdquo;; their notes are kept as they were written.</p>
-<nav class="version-jump" aria-label="Jump to a version"><ul><li><a href="#v0-18-0">0.18.0</a></li><li><a href="#v0-17-1">0.17.1</a></li><li><a href="#v0-17-0">0.17.0</a></li><li><a href="#v0-16-0">0.16.0</a></li><li><a href="#v0-15-0">0.15.0</a></li><li><a href="#v0-14-0">0.14.0</a></li><li><a href="#v0-13-0">0.13.0</a></li><li><a href="#v0-12-0">0.12.0</a></li><li><a href="#v0-11-0">0.11.0</a></li><li><a href="#v0-10-0">0.10.0</a></li><li><a href="#v0-9-0">0.9.0</a></li><li><a href="#v0-8-0">0.8.0</a></li><li><a href="#v0-7-0">0.7.0</a></li><li><a href="#v0-6-0">0.6.0</a></li><li><a href="#v0-5-0">0.5.0</a></li><li><a href="#v0-4-0">0.4.0</a></li><li><a href="#v0-3-0">0.3.0</a></li><li><a href="#v0-2-0">0.2.0</a></li><li><a href="#v0-1-0">0.1.0</a></li></ul></nav>
+<nav class="version-jump" aria-label="Jump to a version"><ul><li><a href="#v0-19-0">0.19.0</a></li><li><a href="#v0-18-0">0.18.0</a></li><li><a href="#v0-17-1">0.17.1</a></li><li><a href="#v0-17-0">0.17.0</a></li><li><a href="#v0-16-0">0.16.0</a></li><li><a href="#v0-15-0">0.15.0</a></li><li><a href="#v0-14-0">0.14.0</a></li><li><a href="#v0-13-0">0.13.0</a></li><li><a href="#v0-12-0">0.12.0</a></li><li><a href="#v0-11-0">0.11.0</a></li><li><a href="#v0-10-0">0.10.0</a></li><li><a href="#v0-9-0">0.9.0</a></li><li><a href="#v0-8-0">0.8.0</a></li><li><a href="#v0-7-0">0.7.0</a></li><li><a href="#v0-6-0">0.6.0</a></li><li><a href="#v0-5-0">0.5.0</a></li><li><a href="#v0-4-0">0.4.0</a></li><li><a href="#v0-3-0">0.3.0</a></li><li><a href="#v0-2-0">0.2.0</a></li><li><a href="#v0-1-0">0.1.0</a></li></ul></nav>
+<article class="release" id="v0-19-0" aria-labelledby="h-v0-19-0">
+<h2 id="h-v0-19-0">0.19.0 <span class="badge badge-latest">Latest</span> <time datetime="2026-12-01">2026-12-01</time></h2>
+<p class="release-title">A new look: four themes, a tool rail, and one settings page</p>
+<ul class="changes">
+<li><span class="badge badge-added">Added</span> Four themes: Light and Dark, plus Light gradient and Dark gradient (Pro). Pick one on the settings page; the popup, the settings page and the on-page tool all follow it without a flash.</li>
+<li><span class="badge badge-added">Added</span> Pro preview is on for everyone: every Pro feature is unlocked for now, shown by a Pro preview pill next to the product name. Turn it off on the settings page or in the popup's Plan tab.</li>
+<li><span class="badge badge-added">Added</span> A settings page for every setting, opened from the gear in the tool, the gear in the popup, or Chrome's Extension options. Opened from a ServiceNow tab, it edits that instance.</li>
+<li><span class="badge badge-changed">Changed</span> The tool has a rail on the left instead of tabs. Breakpoints is always on screen; Find a script and Script tracer open in a large window with a list and a details panel, and keep their results when you close and reopen them. A running capture keeps running.</li>
+<li><span class="badge badge-changed">Changed</span> Script tracer opens as a small toolbar: start and stop recording while you use the page, see the time and the number of runs, and open the full window when you want it. Stopping opens the results; closing or minimizing the window never stops a recording, and Clear results asks first.</li>
+<li><span class="badge badge-changed">Changed</span> Breakpoints: Break on all scripts, When to pause and Reload and pause stay pinned at the top. Each breakpoint is one row with copy, trigger condition and remove icons; the condition opens in a small popover and the icon is filled while a condition is set.</li>
+<li><span class="badge badge-changed">Changed</span> Save as set asks for a name in a small popover and asks before replacing a set with the same name. It still saves all current breakpoints.</li>
+<li><span class="badge badge-changed">Changed</span> When a breakpoint runs while the tool is open, a toast says so (new setting: Show toast or Do nothing). The DevTools-closed banner on the Breakpoints screen is gone; Don't pause here is in Find a script, Script tracer and on the settings page.</li>
+<li><span class="badge badge-changed">Changed</span> Copy and other small actions are icons with tooltips; a copy shows a check mark and Copied. Rows no longer show shortened sys_ids. The instance badge sits on the top edge of the tool.</li>
+<li><span class="badge badge-added">Added</span> Minimize when I click outside the tool (new setting, on by default): a click anywhere on the page tucks the tool away. Clicks inside the tool and its windows never do.</li>
+<li><span class="badge badge-changed">Changed</span> The docked tab is calmer: a flat bug icon, the instance color as a strip on the edge that faces the page, and no extra dot or lock badge (a protected instance is named in its tooltip). New setting: Tuck the docked tab into the screen edge, so only a thin sliver shows until you point at it.</li>
+<li><span class="badge badge-changed">Changed</span> One bug icon everywhere: the tool, the popup, the settings and help pages, and the browser toolbar icon now use the same drawing.</li>
+<li><span class="badge badge-fixed">Fixed</span> Every text field keeps a visible keyboard focus ring, toasts for errors no longer look like successes, and the popup tabs no longer leave an empty column.</li>
+</ul>
+</article>
 <article class="release" id="v0-18-0" aria-labelledby="h-v0-18-0">
-<h2 id="h-v0-18-0">0.18.0 <span class="badge badge-latest">Latest</span> <time datetime="2026-11-30">2026-11-30</time></h2>
+<h2 id="h-v0-18-0">0.18.0 <time datetime="2026-11-30">2026-11-30</time></h2>
 <p class="release-title">Now called SN Debug Pro, with a proper Settings gear</p>
 <ul class="changes">
 <li><span class="badge badge-changed">Changed</span> The tool is now called SN Debug Pro (it was Client Script Debugger). The new name shows in the toolbar, the popup, the panel header, tooltips and the diagnostics text. The About tab shows &quot;SN Debug Pro - ServiceNow Debugger&quot;.</li>
@@ -249,7 +268,7 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p>SN Debug Pro 0.18.0 (beta). <a href="privacy.html">Privacy policy</a> &middot; <a href="whats-new.html">What's new</a></p>
+    <p>SN Debug Pro 0.19.0 (beta). <a href="privacy.html">Privacy policy</a> &middot; <a href="whats-new.html">What's new</a></p>
     <p class="fine">SN Debug Pro is an independent project. It is not affiliated with, endorsed by or sponsored by ServiceNow, Inc. ServiceNow is a trademark of ServiceNow, Inc.</p>
   </div>
 </footer>
