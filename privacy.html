@@ -86,7 +86,7 @@
 
 <ul>
   <li><code>chrome.storage.sync</code> may store extension settings.</li>
-  <li><code>chrome.storage.local</code> may store instance settings, layout, organization-policy mirrors, audit entries, and page-write entries.</li>
+  <li><code>chrome.storage.local</code> may store instance settings, layout, organization-policy mirrors, audit entries, and page-write entries. It also stores: recent search terms you typed, kept per ServiceNow instance; a cache of script names (the name map, kept per instance for up to seven days); your pause-warning choices (the "skip" and "not today" settings); and small bookkeeping values (the settings version, a record of one-time migrations, and the notice shown after an update).</li>
   <li><code>chrome.storage.session</code> may store temporary name, lookup, access-check, and release caches.</li>
   <li>Browser session storage may store the current master state, breakpoints, exclusions, capture state, and page-write state.</li>
   <li>Managed browser storage may provide organization policy settings where an administrator has configured them.</li>
@@ -124,9 +124,9 @@
 
 <h2>Page Behavior</h2>
 
-<p>When enabled, the Extension may instrument functions and record execution data in the ServiceNow page. These operations are intended to pause on breakpoints and report script activity.</p>
+<p>When enabled, the Extension instruments JavaScript in the ServiceNow page: it wraps the page's <code>Function</code> constructor so that client scripts it recognizes can pause on breakpoints, and it records execution data. These operations are intended to pause on breakpoints and report script activity.</p>
 
-<p>The optional page-write monitor records a summary of likely write activity only when enabled. It does not block or modify requests and does not record request bodies.</p>
+<p>The optional page-write monitor (off by default) additionally wraps <code>fetch</code>, <code>XMLHttpRequest</code> and form submission in the page, only when enabled, to log a summary of likely write activity. It does not block or modify requests and does not record request bodies.</p>
 
 <p>The optional capture feature may collect form values associated with script execution, including old and new values. Capture is disabled by default and should be used only by authorized users and in accordance with their organization's policies.</p>
 

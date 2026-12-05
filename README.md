@@ -1,6 +1,6 @@
 # SN Debug Pro: website
 
-Public website for **SN Debug Pro** (ServiceNow Debugger): features, developer cheatsheet,
+Public website for **SN Debug Pro** (a debugger for ServiceNow): features, developer cheatsheet,
 release notes and the privacy policy.
 
 This repository holds the built static site only. The pages are generated from the project's own
