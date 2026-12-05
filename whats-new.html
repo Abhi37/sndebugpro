@@ -24,11 +24,26 @@
 </header>
 <main id="main" class="wrap">
 <h1>What's new</h1>
-<p class="lead">Release notes for SN Debug Pro. The current version is <strong>0.19.0</strong>.</p>
+<p class="lead">Release notes for SN Debug Pro. The current version is <strong>0.20.0</strong>.</p>
 <p class="note">Releases before 0.18.0 used the former name &ldquo;Client Script Debugger&rdquo;; their notes are kept as they were written.</p>
-<nav class="version-jump" aria-label="Jump to a version"><ul><li><a href="#v0-19-0">0.19.0</a></li><li><a href="#v0-18-0">0.18.0</a></li><li><a href="#v0-17-1">0.17.1</a></li><li><a href="#v0-17-0">0.17.0</a></li><li><a href="#v0-16-0">0.16.0</a></li><li><a href="#v0-15-0">0.15.0</a></li><li><a href="#v0-14-0">0.14.0</a></li><li><a href="#v0-13-0">0.13.0</a></li><li><a href="#v0-12-0">0.12.0</a></li><li><a href="#v0-11-0">0.11.0</a></li><li><a href="#v0-10-0">0.10.0</a></li><li><a href="#v0-9-0">0.9.0</a></li><li><a href="#v0-8-0">0.8.0</a></li><li><a href="#v0-7-0">0.7.0</a></li><li><a href="#v0-6-0">0.6.0</a></li><li><a href="#v0-5-0">0.5.0</a></li><li><a href="#v0-4-0">0.4.0</a></li><li><a href="#v0-3-0">0.3.0</a></li><li><a href="#v0-2-0">0.2.0</a></li><li><a href="#v0-1-0">0.1.0</a></li></ul></nav>
+<nav class="version-jump" aria-label="Jump to a version"><ul><li><a href="#v0-20-0">0.20.0</a></li><li><a href="#v0-19-0">0.19.0</a></li><li><a href="#v0-18-0">0.18.0</a></li><li><a href="#v0-17-1">0.17.1</a></li><li><a href="#v0-17-0">0.17.0</a></li><li><a href="#v0-16-0">0.16.0</a></li><li><a href="#v0-15-0">0.15.0</a></li><li><a href="#v0-14-0">0.14.0</a></li><li><a href="#v0-13-0">0.13.0</a></li><li><a href="#v0-12-0">0.12.0</a></li><li><a href="#v0-11-0">0.11.0</a></li><li><a href="#v0-10-0">0.10.0</a></li><li><a href="#v0-9-0">0.9.0</a></li><li><a href="#v0-8-0">0.8.0</a></li><li><a href="#v0-7-0">0.7.0</a></li><li><a href="#v0-6-0">0.6.0</a></li><li><a href="#v0-5-0">0.5.0</a></li><li><a href="#v0-4-0">0.4.0</a></li><li><a href="#v0-3-0">0.3.0</a></li><li><a href="#v0-2-0">0.2.0</a></li><li><a href="#v0-1-0">0.1.0</a></li></ul></nav>
+<article class="release" id="v0-20-0" aria-labelledby="h-v0-20-0">
+<h2 id="h-v0-20-0">0.20.0 <span class="badge badge-latest">Latest</span> <time datetime="2026-12-05">2026-12-05</time></h2>
+<p class="release-title">Variables, line breakpoints for classic scripts, and disable-able breakpoints</p>
+<ul class="changes">
+<li><span class="badge badge-added">Added</span> Variables tool: a fourth tool in the rail. Pick a script that has a breakpoint, capture the arguments it receives on its next run (no extra pause), and explore them in a window with a tree, formatted and colored JSON, Copy path, Insert path into the condition and Break Condition. Values are stored in full.</li>
+<li><span class="badge badge-added">Added</span> Line breakpoints now also work in classic client scripts, not only UX scripts (Pro).</li>
+<li><span class="badge badge-added">Added</span> Each breakpoint can be disabled and enabled with a pause or play button, so you can keep it for later without it stopping the page.</li>
+<li><span class="badge badge-changed">Changed</span> Line breakpoints and the Script tracer are Pro features. Locked tools are greyed out, and saved line breakpoints and conditions are ignored while Pro is off.</li>
+<li><span class="badge badge-changed">Changed</span> Breakpoints is first in the rail. Code previews on a breakpoint card are 15 characters with the full text in a tooltip, and the preview appears as soon as the script has loaded.</li>
+<li><span class="badge badge-changed">Changed</span> A UI policy pauses only in its own script. UI policies without a script are no longer listed or paused on.</li>
+<li><span class="badge badge-changed">Changed</span> The product description is now 'A debugger for ServiceNow', and the About tab and help page say the project is not affiliated with ServiceNow. The Plan tab states that no paid plan exists yet.</li>
+<li><span class="badge badge-fixed">Fixed</span> The activity log, name-cache cleanup, help links and the keyboard shortcut had stopped working in the previous build; they work again.</li>
+<li><span class="badge badge-fixed">Fixed</span> The variables tree no longer collapses when the tool refreshes.</li>
+</ul>
+</article>
 <article class="release" id="v0-19-0" aria-labelledby="h-v0-19-0">
-<h2 id="h-v0-19-0">0.19.0 <span class="badge badge-latest">Latest</span> <time datetime="2026-12-01">2026-12-01</time></h2>
+<h2 id="h-v0-19-0">0.19.0 <time datetime="2026-12-01">2026-12-01</time></h2>
 <p class="release-title">A new look: four themes, a tool rail, and one settings page</p>
 <ul class="changes">
 <li><span class="badge badge-added">Added</span> Four themes: Light and Dark, plus Light gradient and Dark gradient (Pro). Pick one on the settings page; the popup, the settings page and the on-page tool all follow it without a flash.</li>
@@ -268,7 +283,7 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p>SN Debug Pro 0.19.0 (beta). <a href="privacy.html">Privacy policy</a> &middot; <a href="whats-new.html">What's new</a></p>
+    <p>SN Debug Pro 0.20.0 (beta). <a href="privacy.html">Privacy policy</a> &middot; <a href="whats-new.html">What's new</a></p>
     <p class="fine">SN Debug Pro is an independent project. It is not affiliated with, endorsed by or sponsored by ServiceNow, Inc. ServiceNow is a trademark of ServiceNow, Inc.</p>
   </div>
 </footer>
