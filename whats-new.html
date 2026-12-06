@@ -24,11 +24,25 @@
 </header>
 <main id="main" class="wrap">
 <h1>What's new</h1>
-<p class="lead">Release notes for SN Debug Pro. The current version is <strong>0.20.0</strong>.</p>
+<p class="lead">Release notes for SN Debug Pro. The current version is <strong>0.21.0</strong>.</p>
 <p class="note">Releases before 0.18.0 used the former name &ldquo;Client Script Debugger&rdquo;; their notes are kept as they were written.</p>
-<nav class="version-jump" aria-label="Jump to a version"><ul><li><a href="#v0-20-0">0.20.0</a></li><li><a href="#v0-19-0">0.19.0</a></li><li><a href="#v0-18-0">0.18.0</a></li><li><a href="#v0-17-1">0.17.1</a></li><li><a href="#v0-17-0">0.17.0</a></li><li><a href="#v0-16-0">0.16.0</a></li><li><a href="#v0-15-0">0.15.0</a></li><li><a href="#v0-14-0">0.14.0</a></li><li><a href="#v0-13-0">0.13.0</a></li><li><a href="#v0-12-0">0.12.0</a></li><li><a href="#v0-11-0">0.11.0</a></li><li><a href="#v0-10-0">0.10.0</a></li><li><a href="#v0-9-0">0.9.0</a></li><li><a href="#v0-8-0">0.8.0</a></li><li><a href="#v0-7-0">0.7.0</a></li><li><a href="#v0-6-0">0.6.0</a></li><li><a href="#v0-5-0">0.5.0</a></li><li><a href="#v0-4-0">0.4.0</a></li><li><a href="#v0-3-0">0.3.0</a></li><li><a href="#v0-2-0">0.2.0</a></li><li><a href="#v0-1-0">0.1.0</a></li></ul></nav>
+<nav class="version-jump" aria-label="Jump to a version"><ul><li><a href="#v0-21-0">0.21.0</a></li><li><a href="#v0-20-0">0.20.0</a></li><li><a href="#v0-19-0">0.19.0</a></li><li><a href="#v0-18-0">0.18.0</a></li><li><a href="#v0-17-1">0.17.1</a></li><li><a href="#v0-17-0">0.17.0</a></li><li><a href="#v0-16-0">0.16.0</a></li><li><a href="#v0-15-0">0.15.0</a></li><li><a href="#v0-14-0">0.14.0</a></li><li><a href="#v0-13-0">0.13.0</a></li><li><a href="#v0-12-0">0.12.0</a></li><li><a href="#v0-11-0">0.11.0</a></li><li><a href="#v0-10-0">0.10.0</a></li><li><a href="#v0-9-0">0.9.0</a></li><li><a href="#v0-8-0">0.8.0</a></li><li><a href="#v0-7-0">0.7.0</a></li><li><a href="#v0-6-0">0.6.0</a></li><li><a href="#v0-5-0">0.5.0</a></li><li><a href="#v0-4-0">0.4.0</a></li><li><a href="#v0-3-0">0.3.0</a></li><li><a href="#v0-2-0">0.2.0</a></li><li><a href="#v0-1-0">0.1.0</a></li></ul></nav>
+<article class="release" id="v0-21-0" aria-labelledby="h-v0-21-0">
+<h2 id="h-v0-21-0">0.21.0 <span class="badge badge-latest">Latest</span> <time datetime="2026-12-06">2026-12-06</time></h2>
+<p class="release-title">Data broker capture, plan-aware logos, and breakpoints that stop on your first line</p>
+<ul class="changes">
+<li><span class="badge badge-added">Added</span> Data broker capture in the Script tracer. While you record, every data broker call the page makes (the UI Builder / Workspace data resources) is added as a DB row with its inputs and its response. Grouped view shows each broker with its name and sys_id, run count, average time and error count; Timeline shows one row per call. Select a row to open its Inputs and Response as filterable trees with Copy path and Copy value. Copy a call as JSON, and calls are included in the export. The tool only observes the calls the page already makes; it sends nothing of its own.</li>
+<li><span class="badge badge-added">Added</span> Data broker names: a name found in the call is used first, then the name looked up from the sys_id (one read-only query, the same Resolve names button), then the sys_id itself.</li>
+<li><span class="badge badge-added">Added</span> Secrets in broker calls are redacted before anything is kept: keys such as token, password, secret, authorization and cookie are shown as [redacted], including inside JSON strings. Headers are never read. Large bodies are cut at 200 KB and marked truncated, and the tracer keeps at most 500 broker calls.</li>
+<li><span class="badge badge-added">Added</span> The logo now follows your plan (Community, Pro, Enterprise or Team) everywhere: the widget header, the floating tab, the Script tracer and Variables toolbars, the popup, Settings, Help and the toolbar icon.</li>
+<li><span class="badge badge-changed">Changed</span> A breakpoint now stops on the first line of your own script instead of inside the tool's wrapper. With line breakpoints chosen, it stops at every chosen line and nowhere else. The setting Where a breakpoint pauses (Settings, Behavior) switches back to the old stop-at-entry behavior. The new behavior needs line breakpoints (Pro); without them the old behavior applies.</li>
+<li><span class="badge badge-changed">Changed</span> Settings, Behavior has a Pause diagnostics box that shows what the page decided about each pause, to help when a breakpoint does not stop where you expect.</li>
+<li><span class="badge badge-changed">Changed</span> Tidier header and tools: no dotted outline around the logo, rounded corners on the Script tracer toolbar, and the logo aligned in the record toolbar.</li>
+<li><span class="badge badge-fixed">Fixed</span> The first run after a page load could still stop in the tool's wrapper; the setting is now applied before the first script runs.</li>
+</ul>
+</article>
 <article class="release" id="v0-20-0" aria-labelledby="h-v0-20-0">
-<h2 id="h-v0-20-0">0.20.0 <span class="badge badge-latest">Latest</span> <time datetime="2026-12-05">2026-12-05</time></h2>
+<h2 id="h-v0-20-0">0.20.0 <time datetime="2026-12-05">2026-12-05</time></h2>
 <p class="release-title">Variables, line breakpoints for classic scripts, and disable-able breakpoints</p>
 <ul class="changes">
 <li><span class="badge badge-added">Added</span> Variables tool: a fourth tool in the rail. Pick a script that has a breakpoint, capture the arguments it receives on its next run (no extra pause), and explore them in a window with a tree, formatted and colored JSON, Copy path, Insert path into the condition and Break Condition. Values are stored in full.</li>
@@ -283,7 +297,7 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p>SN Debug Pro 0.20.0 (beta). <a href="privacy.html">Privacy policy</a> &middot; <a href="whats-new.html">What's new</a></p>
+    <p>SN Debug Pro 0.21.0 (beta). <a href="privacy.html">Privacy policy</a> &middot; <a href="whats-new.html">What's new</a></p>
     <p class="fine">SN Debug Pro is an independent project. It is not affiliated with, endorsed by or sponsored by ServiceNow, Inc. ServiceNow is a trademark of ServiceNow, Inc.</p>
   </div>
 </footer>
